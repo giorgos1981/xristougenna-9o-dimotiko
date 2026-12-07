@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="el" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Πρόσκληση | Χριστουγεννιάτικη Γιορτή - 9ο Δημοτικό Σχολείο Αλεξανδρούπολης</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts με πλήρη υποστήριξη ελληνικών -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: {
+              950: '#050d1a',
+              900: '#071326',
+              800: '#0c1d38',
+              700: '#0f2547',
+            },
+            gold: {
+              100: '#fdf7e7',
+              200: '#f5df98',
+              300: '#e8c766',
+              400: '#d4af37',
+              500: '#b68f24',
+              600: '#8f6d15',
+            },
+            cream: '#fdf7e7',
+          },
+          fontFamily: {
+            serif: ['"EB Garamond"', 'Georgia', 'serif'],
+            sans: ['"Manrope"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Βασικές ρυθμίσεις και φόντο χειμωνιάτικου ουρανού */
+    body {
+      background: radial-gradient(circle at 50% 0%, #122b52 0%, #09172e 45%, #050d1a 100%);
+      color: #fdf7e7;
+      font-family: 'Manrope', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Μεταλλική χρυσή υφή για κείμενα */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #f5df98 0%, #d4af37 45%, #fff0bd 70%, #b68f24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Προσαρμοστική τυπογραφία ώστε η λέξη «Χριστουγεννιάτικη» να μην κόβεται ποτέ */
+    .cover-title {
+      font-size: clamp(1.4rem, 5.8vw, 2.25rem);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      max-width: 100%;
+      padding-inline: 0.25rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.55rem, 6.2vw, 3.6rem);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      max-width: 100%;
+      padding-inline: 0.25rem;
+    }
+
+    /* Μεταλλική χρυσή επιφάνεια για κουμπιά & εισιτήριο */
+    .bg-gold-metallic {
+      background: linear-gradient(135deg, #b68f24 0%, #e8c766 30%, #f5df98 50%, #d4af37 75%, #9c7718 100%);
+    }
+
+    /* Χρυσό Εισιτήριο με εγκοπές στα πλάγια */
+    .golden-ticket {
+      background: linear-gradient(135deg, #c99d2e 0%, #f3da8b 28%, #e2bc54 55%, #f7e4a6 80%, #b98e21 100%);
+      color: #2b1d07;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(92, 62, 12, 0.35);
+    }
+
+    .ticket-notch-left,
+    .ticket-notch-right {
+      position: absolute;
+      top: 50%;
+      width: 28px;
+      height: 28px;
+      background-color: #08152b;
+      border-radius: 9999px;
+      transform: translateY(-50%);
+      box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.35);
+    }
+    .ticket-notch-left { left: -14px; }
+    .ticket-notch-right { right: -14px; }
+
+    /* Εφέ διάτρησης (αστέρια) */
+    .punch-hole {
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: scale(0.4);
+      opacity: 0.25;
+    }
+    .punch-hole.punched {
+      transform: scale(1);
+      opacity: 1;
+      filter: drop-shadow(0 0 6px rgba(255, 240, 180, 0.9));
+    }
+
+    /* Απαλό εφέ λάμψης */
+    @keyframes shimmer {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(220%) skewX(-20deg); }
+    }
+    .shimmer-effect::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: translateX(-120%) skewX(-20deg);
+      animation: shimmer 4.5s infinite;
+      pointer-events: none;
+    }
+
+    /* Απαλή αιώρηση */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    /* Εμφάνιση κατά το scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Κάλυμμα εισόδου */
+    #cover-screen {
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    #cover-screen.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #050d1a; }
+    ::-webkit-scrollbar-thumb { background: #8f6d15; border-radius: 9999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-400/30 selection:text-gold-100">
+
+  <!-- Καμβάς για χιονόπτωση & αστέρια -->
+  <canvas id="snow-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Καμβάς για χρυσό κομφετί -->
+  <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- Αιωρούμενα κουμπιά ελέγχου (Χιόνι & Κουδουνάκι) -->
+  <div class="fixed bottom-4 right-4 z-40 flex items-center gap-2">
+    <button
+      id="bell-btn"
+      type="button"
+      title="Ήχος κουδουνιού"
+      aria-label="Αναπαραγωγή ήχου κουδουνιού"
+      class="w-11 h-11 rounded-full bg-midnight-800/85 backdrop-blur-md border border-gold-400/50 text-gold-200 flex items-center justify-center shadow-lg hover:bg-midnight-700 hover:border-gold-300 active:scale-95 transition"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
+      </svg>
+    </button>
+    <button
+      id="snow-toggle-btn"
+      type="button"
+      title="Ενεργοποίηση/Παύση χιονιού"
+      aria-label="Ενεργοποίηση ή παύση χιονιού"
+      class="w-11 h-11 rounded-full bg-midnight-800/85 backdrop-blur-md border border-gold-400/50 text-gold-200 flex items-center justify-center shadow-lg hover:bg-midnight-700 hover:border-gold-300 active:scale-95 transition"
+    >
+      <svg id="snow-icon-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18 2.5 2.5M12 3 9.5 5.5M12 21l2.5-2.5M12 21l-2.5-2.5M3 12h18M3 12l2.5 2.5M3 12l2.5-2.5M21 12l-2.5 2.5M21 12l-2.5-2.5M5.636 5.636l12.728 12.728M18.364 5.636 5.636 18.364" />
+      </svg>
+      <svg id="snow-icon-off" class="w-5 h-5 hidden opacity-50" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M12 3v4m0 10v4M3 12h4m10 0h4" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       1. ΜΑΓΙΚΗ ΟΘΟΝΗ ΕΙΣΟΔΟΥ (COVER / ENVELOPE)
+       ========================================================= -->
+  <div id="cover-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-b from-midnight-950 via-midnight-900 to-midnight-950">
+    <div class="relative w-full max-w-md rounded-2xl border border-gold-400/50 bg-midnight-800/75 backdrop-blur-md p-6 sm:p-9 text-center shadow-2xl">
+      <!-- Διακοσμητικές γωνίες -->
+      <svg class="absolute top-3 left-3 w-10 h-10 text-gold-400/70" viewBox="0 0 40 40" fill="none">
+        <path d="M2 38V6C2 3.8 3.8 2 6 2H38" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8 30V10C8 8.9 8.9 8 10 8H30" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
+      </svg>
+      <svg class="absolute top-3 right-3 w-10 h-10 text-gold-400/70 rotate-90" viewBox="0 0 40 40" fill="none">
+        <path d="M2 38V6C2 3.8 3.8 2 6 2H38" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8 30V10C8 8.9 8.9 8 10 8H30" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
+      </svg>
+      <svg class="absolute bottom-3 right-3 w-10 h-10 text-gold-400/70 rotate-180" viewBox="0 0 40 40" fill="none">
+        <path d="M2 38V6C2 3.8 3.8 2 6 2H38" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8 30V10C8 8.9 8.9 8 10 8H30" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
+      </svg>
+      <svg class="absolute bottom-3 left-3 w-10 h-10 text-gold-400/70 -rotate-90" viewBox="0 0 40 40" fill="none">
+        <path d="M2 38V6C2 3.8 3.8 2 6 2H38" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8 30V10C8 8.9 8.9 8 10 8H30" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
+      </svg>
+
+      <!-- Έμβλημα χρυσού κουδουνιού / αστεριού -->
+      <div class="mx-auto mb-5 w-16 h-16 rounded-full border border-gold-300/60 bg-gold-400/10 flex items-center justify-center animate-float shadow-inner">
+        <svg class="w-8 h-8 text-gold-200" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l2.39 6.91L21.5 9.5l-5.5 4.42L17.8 21 12 17.05 6.2 21l1.8-7.08L2.5 9.5l7.11-.59L12 2z"/>
+        </svg>
+      </div>
+
+      <p class="text-xs uppercase tracking-[0.28em] text-gold-300/90 mb-2">
+        Ειδικό Χριστουγεννιάτικο Εισιτήριο
+      </p>
+
+      <h1 class="cover-title font-serif font-semibold text-gold-gradient mb-3">
+        <span class="block whitespace-nowrap">Χριστουγεννιάτικη</span>
+        <span class="block">Γιορτή</span>
+      </h1>
+
+      <p class="text-sm text-cream/85 leading-relaxed mb-6">
+        9ο Δημοτικό Σχολείο Αλεξανδρούπολης<br />
+        <span class="text-gold-200 font-medium">Σάββατο 19 Δεκεμβρίου 2026 • 17:30</span>
+      </p>
+
+      <button
+        id="open-invitation-btn"
+        type="button"
+        class="relative overflow-hidden shimmer-effect w-full sm:w-auto px-8 py-3.5 rounded-full bg-gold-metallic text-midnight-950 font-semibold text-base tracking-wide shadow-xl hover:brightness-110 active:scale-95 transition"
+      >
+        Άνοιγμα Πρόσκλησης
+      </button>
+
+      <p class="mt-4 text-[11px] text-cream/55">
+        Πατήστε για να επιβιβαστείτε στο μαγικό ταξίδι
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ΚΥΡΙΟ ΠΕΡΙΕΧΟΜΕΝΟ ΠΡΟΣΚΛΗΣΗΣ
+       ========================================================= -->
+  <main id="main-content" class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-12 sm:space-y-16">
+
+    <!-- =======================================================
+         2. HERO SECTION
+         ======================================================= -->
+    <section class="reveal relative rounded-3xl border border-gold-400/45 bg-midnight-800/55 backdrop-blur-md px-4 py-8 sm:p-12 text-center shadow-2xl">
+      <!-- Εσωτερικό χρυσό πλαίσιο -->
+      <div class="pointer-events-none absolute inset-3 rounded-2xl border border-gold-300/20"></div>
+
+      <!-- Κορυφαίο διακοσμητικό -->
+      <div class="flex items-center justify-center gap-3 mb-4 text-gold-300/80">
+        <span class="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-gold-400"></span>
+        <svg class="w-4 h-4 text-gold-300" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.4L12 16.6 5.7 21 8 13.6 2 9.2h7.6L12 2z"/>
+        </svg>
+        <span class="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-gold-400"></span>
+      </div>
+
+      <p class="font-serif text-lg sm:text-xl tracking-[0.3em] uppercase text-gold-200 mb-4">
+        ΠΡΟΣΚΛΗΣΗ
+      </p>
+
+      <p class="text-sm sm:text-base text-cream/90 max-w-xl mx-auto leading-relaxed mb-3">
+        Ο <strong class="text-gold-100 font-semibold">Σύλλογος Γονέων &amp; Κηδεμόνων του 9ου Δημοτικού Σχολείου Αλεξανδρούπολης</strong> σας προσκαλεί στη
+      </p>
+
+      <h2 class="hero-title font-serif font-bold text-gold-gradient py-1 mb-6">
+        <span class="block whitespace-nowrap">Χριστουγεννιάτικη</span>
+        <span class="block">Γιορτή</span>
+      </h2>
+
+      <!-- Εικονογράφηση Vintage Ατμομηχανής (Polar Express SVG) -->
+      <div class="my-6 sm:my-8 flex justify-center">
+        <svg viewBox="0 0 520 150" class="w-full max-w-md h-auto drop-shadow-[0_10px_20px_rgba(0,0,0,0.6)]" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Χριστουγεννιάτικο τρένο">
+          <!-- Σύννεφα ατμού -->
+          <g fill="#f5df98" fill-opacity="0.18">
+            <circle cx="350" cy="36" r="14"/>
+            <circle cx="328" cy="28" r="18"/>
+            <circle cx="298" cy="24" r="16"/>
+            <circle cx="268" cy="28" r="12"/>
+            <circle cx="242" cy="34" r="9"/>
+          </g>
+          <!-- Αστέρια γύρω από το τρένο -->
+          <g fill="#f5df98" fill-opacity="0.8">
+            <circle cx="70" cy="30" r="2"/>
+            <circle cx="150" cy="20" r="1.5"/>
+            <circle cx="430" cy="28" r="2.2"/>
+            <circle cx="475" cy="52" r="1.5"/>
+          </g>
+          <!-- Δέσμη φωτός προβολέα -->
+          <polygon points="430,78 515,52 515,108" fill="url(#headlightGrad)" />
+          <defs>
+            <linearGradient id="headlightGrad" x1="430" y1="80" x2="515" y2="80" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f5df98" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#f5df98" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Βαγόνι επιβατών -->
+          <rect x="42" y="64" width="132" height="46" rx="5" fill="#0d2342" stroke="#d4af37" stroke-width="2"/>
+          <path d="M38 64 H178 L174 56 H42 Z" fill="#b68f24"/>
+          <!-- Φωτισμένα παράθυρα βαγονιού -->
+          <rect x="54" y="74" width="18" height="16" rx="2" fill="#f5df98"/>
+          <rect x="80" y="74" width="18" height="16" rx="2" fill="#f5df98"/>
+          <rect x="106" y="74" width="18" height="16" rx="2" fill="#f5df98"/>
+          <rect x="132" y="74" width="18" height="16" rx="2" fill="#f5df98"/>
+          <!-- Σύνδεσμος -->
+          <rect x="174" y="96" width="18" height="5" fill="#d4af37"/>
+          <!-- Καμπίνα ατμομηχανής -->
+          <rect x="192" y="54" width="68" height="56" rx="4" fill="#0d2342" stroke="#d4af37" stroke-width="2"/>
+          <path d="M186 54 H266 L260 45 H192 Z" fill="#d4af37"/>
+          <rect x="206" y="66" width="22" height="20" rx="2" fill="#f5df98"/>
+          <rect x="234" y="66" width="16" height="20" rx="2" fill="#f5df98" fill-opacity="0.85"/>
+          <!-- Λέβητας ατμομηχανής -->
+          <rect x="260" y="66" width="150" height="44" rx="6" fill="#0a1b34" stroke="#d4af37" stroke-width="2"/>
+          <!-- Χρυσές λωρίδες λέβητα -->
+          <line x1="295" y1="66" x2="295" y2="110" stroke="#d4af37" stroke-width="1.5"/>
+          <line x1="335" y1="66" x2="335" y2="110" stroke="#d4af37" stroke-width="1.5"/>
+          <line x1="375" y1="66" x2="375" y2="110" stroke="#d4af37" stroke-width="1.5"/>
+          <!-- Καμινάδα -->
+          <path d="M358 66 L354 44 H376 L372 66 Z" fill="#0d2342" stroke="#d4af37" stroke-width="2"/>
+          <rect x="350" y="40" width="30" height="5" rx="2" fill="#d4af37"/>
+          <!-- Καμπάνα & θόλος -->
+          <path d="M306 66 C306 54, 326 54, 326 66 Z" fill="#d4af37"/>
+          <!-- Προβολέας -->
+          <rect x="410" y="70" width="18" height="16" rx="3" fill="#d4af37"/>
+          <circle cx="428" cy="78" r="5" fill="#fff5cc"/>
+          <!-- Μπροστινός προφυλακτήρας (cowcatcher) -->
+          <polygon points="410,96 446,118 410,118" fill="#0d2342" stroke="#d4af37" stroke-width="2"/>
+          <!-- Τροχοί -->
+          <g stroke="#d4af37" stroke-width="2.2" fill="#071326">
+            <circle cx="72" cy="116" r="10"/>
+            <circle cx="144" cy="116" r="10"/>
+            <circle cx="222" cy="116" r="12"/>
+            <circle cx="278" cy="115" r="14"/>
+            <circle cx="322" cy="115" r="14"/>
+            <circle cx="366" cy="115" r="14"/>
+            <circle cx="402" cy="118" r="9"/>
+          </g>
+          <!-- Κέντρα τροχών -->
+          <g fill="#f5df98">
+            <circle cx="72" cy="116" r="3"/>
+            <circle cx="144" cy="116" r="3"/>
+            <circle cx="222" cy="116" r="3.5"/>
+            <circle cx="278" cy="115" r="4"/>
+            <circle cx="322" cy="115" r="4"/>
+            <circle cx="366" cy="115" r="4"/>
+            <circle cx="402" cy="118" r="2.5"/>
+          </g>
+          <!-- Ράγες -->
+          <line x1="16" y1="130" x2="504" y2="130" stroke="#d4af37" stroke-width="2" stroke-opacity="0.7"/>
+          <line x1="16" y1="135" x2="504" y2="135" stroke="#d4af37" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="8 8"/>
+        </svg>
+      </div>
+
+      <!-- Ημερομηνία & Ώρα -->
+      <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 px-6 py-4 rounded-2xl bg-midnight-900/75 border border-gold-400/40 shadow-inner">
+        <div class="text-center sm:text-right">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-gold-300/80">Ημερομηνία</p>
+          <p class="font-serif text-xl sm:text-2xl font-semibold text-gold-100">Σάββατο 19 Δεκεμβρίου 2026</p>
+        </div>
+        <div class="hidden sm:block h-9 w-px bg-gold-400/40"></div>
+        <div class="sm:hidden w-16 h-px bg-gold-400/40"></div>
+        <div class="text-center sm:text-left">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-gold-300/80">Ώρα Έναρξης</p>
+          <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-200">17:30</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         3. ΑΝΤΙΣΤΡΟΦΗ ΜΕΤΡΗΣΗ (COUNTDOWN)
+         ======================================================= -->
+    <section class="reveal text-center">
+      <p class="text-xs uppercase tracking-[0.25em] text-gold-300/85 mb-2">
+        Το ταξίδι ξεκινά σε
+      </p>
+      <h3 class="font-serif text-2xl sm:text-3xl text-gold-100 mb-6">
+        Αντίστροφη Μέτρηση
+      </h3>
+
+      <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-xl mx-auto">
+        <div class="rounded-2xl bg-midnight-800/70 backdrop-blur-sm border border-gold-400/40 p-3 sm:p-5 shadow-lg">
+          <div id="cd-days" class="font-serif text-3xl sm:text-5xl font-bold text-gold-gradient">00</div>
+          <div class="text-[11px] sm:text-xs uppercase tracking-wider text-cream/75 mt-1">Ημέρες</div>
+        </div>
+        <div class="rounded-2xl bg-midnight-800/70 backdrop-blur-sm border border-gold-400/40 p-3 sm:p-5 shadow-lg">
+          <div id="cd-hours" class="font-serif text-3xl sm:text-5xl font-bold text-gold-gradient">00</div>
+          <div class="text-[11px] sm:text-xs uppercase tracking-wider text-cream/75 mt-1">Ώρες</div>
+        </div>
+        <div class="rounded-2xl bg-midnight-800/70 backdrop-blur-sm border border-gold-400/40 p-3 sm:p-5 shadow-lg">
+          <div id="cd-minutes" class="font-serif text-3xl sm:text-5xl font-bold text-gold-gradient">00</div>
+          <div class="text-[11px] sm:text-xs uppercase tracking-wider text-cream/75 mt-1">Λεπτά</div>
+        </div>
+        <div class="rounded-2xl bg-midnight-800/70 backdrop-blur-sm border border-gold-400/40 p-3 sm:p-5 shadow-lg">
+          <div id="cd-seconds" class="font-serif text-3xl sm:text-5xl font-bold text-gold-gradient">00</div>
+          <div class="text-[11px] sm:text-xs uppercase tracking-wider text-cream/75 mt-1">Δευτ.</div>
+        </div>
+      </div>
+      <p id="countdown-message" class="hidden mt-4 font-serif text-xl text-gold-200">
+        Η Χριστουγεννιάτικη Γιορτή μας ξεκίνησε! Καλά Χριστούγεννα!
+      </p>
+    </section>
+
+    <!-- =======================================================
+         4. ΔΙΑΔΡΑΣΤΙΚΟ «ΧΡΥΣΟ ΕΙΣΙΤΗΡΙΟ» (GOLDEN TICKET)
+         ======================================================= -->
+    <section class="reveal">
+      <div class="text-center mb-6">
+        <p class="text-xs uppercase tracking-[0.25em] text-gold-300/85 mb-2">
+          Επιβίβαση στη Μαγεία
+        </p>
+        <h3 class="font-serif text-2xl sm:text-3xl text-gold-100">
+          Το Χρυσό σας Εισιτήριο
+        </h3>
+      </div>
+
+      <div class="golden-ticket rounded-2xl p-5 sm:p-7 max-w-2xl mx-auto">
+        <!-- Πλαϊνές εγκοπές εισιτηρίου -->
+        <div class="ticket-notch-left"></div>
+        <div class="ticket-notch-right"></div>
+
+        <!-- Εσωτερικό vintage πλαίσιο -->
+        <div class="border-2 border-dashed border-amber-950/45 rounded-xl p-4 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-950/30 pb-3 mb-4">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-amber-950/75">
+                POLAR EXPRESS • ΕΙΔΙΚΟ ΔΡΟΜΟΛΟΓΙΟ
+              </p>
+              <h4 class="font-serif text-2xl sm:text-3xl font-bold text-amber-950">
+                ΧΡΥΣΟ ΕΙΣΙΤΗΡΙΟ
+              </h4>
+            </div>
+            <div class="inline-flex items-center gap-1.5 self-start sm:self-center px-3 py-1 rounded-full bg-amber-950/15 border border-amber-950/30 text-xs font-bold text-amber-950">
+              <span>Νο. 1912-2026</span>
+            </div>
+          </div>
+
+          <!-- Στοιχεία επιβίβασης -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left mb-5">
+            <div class="bg-amber-950/10 rounded-lg p-3 border border-amber-950/20">
+              <p class="text-[10px] uppercase tracking-wider font-bold text-amber-950/70">Ημερομηνία</p>
+              <p class="font-serif text-lg font-bold text-amber-950">19/12/2026</p>
+            </div>
+            <div class="bg-amber-950/10 rounded-lg p-3 border border-amber-950/20">
+              <p class="text-[10px] uppercase tracking-wider font-bold text-amber-950/70">Επιβίβαση</p>
+              <p class="font-serif text-lg font-bold text-amber-950">17:30</p>
+            </div>
+            <div class="bg-amber-950/10 rounded-lg p-3 border border-amber-950/20">
+              <p class="text-[10px] uppercase tracking-wider font-bold text-amber-950/70">Σταθμός</p>
+              <p class="font-serif text-base font-bold text-amber-950 leading-snug">9ο Δημοτικό Σχολείο Αλεξανδρούπολης</p>
+            </div>
+          </div>
+
+          <!-- Ζώνη διάτρησης (αστέρια) -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-amber-950/30">
+            <div class="flex items-center gap-3" aria-label="Σημεία διάτρησης εισιτηρίου">
+              <div class="punch-hole w-8 h-8 rounded-full bg-midnight-900 flex items-center justify-center text-gold-200 border border-amber-950/40">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.4L12 16.6 5.7 21 8 13.6 2 9.2h7.6L12 2z"/></svg>
+              </div>
+              <div class="punch-hole w-8 h-8 rounded-full bg-midnight-900 flex items-center justify-center text-gold-200 border border-amber-950/40">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.4L12 16.6 5.7 21 8 13.6 2 9.2h7.6L12 2z"/></svg>
+              </div>
+              <div class="punch-hole w-8 h-8 rounded-full bg-midnight-900 flex items-center justify-center text-gold-200 border border-amber-950/40">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.4L12 16.6 5.7 21 8 13.6 2 9.2h7.6L12 2z"/></svg>
+              </div>
+            </div>
+
+            <button
+              id="punch-ticket-btn"
+              type="button"
+              class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-midnight-900 text-gold-200 font-semibold text-sm tracking-wide shadow-md hover:bg-midnight-800 active:scale-95 transition"
+            >
+              Διάτρηση Εισιτηρίου
+            </button>
+          </div>
+
+          <!-- Μήνυμα μετά τη διάτρηση -->
+          <div id="ticket-punched-msg" class="hidden mt-4 text-center py-2.5 px-4 rounded-xl bg-midnight-900/90 text-gold-200 font-serif text-lg sm:text-xl tracking-wide shadow-inner">
+            ✨ Όλοι επί του τρένου! Καλά Χριστούγεννα! ✨
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         5. ΛΕΠΤΟΜΕΡΕΙΕΣ ΕΚΔΗΛΩΣΗΣ
+         ======================================================= -->
+    <section class="reveal">
+      <div class="text-center mb-6">
+        <p class="text-xs uppercase tracking-[0.25em] text-gold-300/85 mb-2">
+          Χρήσιμες Πληροφορίες
+        </p>
+        <h3 class="font-serif text-2xl sm:text-3xl text-gold-100">
+          Λεπτομέρειες Εκδήλωσης
+        </h3>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Κάρτα Ημερομηνίας -->
+        <div class="rounded-2xl bg-midnight-800/65 backdrop-blur-sm border border-gold-400/35 p-5 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-gold-400/15 border border-gold-400/40 flex items-center justify-center shrink-0 text-gold-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-wider text-gold-300/80 mb-0.5">Ημερομηνία</p>
+            <p class="font-serif text-xl text-cream font-semibold">Σάββατο 19 Δεκεμβρίου 2026</p>
+          </div>
+        </div>
+
+        <!-- Κάρτα Ώρας -->
+        <div class="rounded-2xl bg-midnight-800/65 backdrop-blur-sm border border-gold-400/35 p-5 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-gold-400/15 border border-gold-400/40 flex items-center justify-center shrink-0 text-gold-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-wider text-gold-300/80 mb-0.5">Ώρα</p>
+            <p class="font-serif text-xl text-cream font-semibold">17:30</p>
+          </div>
+        </div>
+
+        <!-- Κάρτα Τοποθεσίας -->
+        <div class="rounded-2xl bg-midnight-800/65 backdrop-blur-sm border border-gold-400/35 p-5 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-gold-400/15 border border-gold-400/40 flex items-center justify-center shrink-0 text-gold-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-wider text-gold-300/80 mb-0.5">Τοποθεσία</p>
+            <p class="font-serif text-xl text-cream font-semibold leading-snug">9ο Δημοτικό Σχολείο Αλεξανδρούπολης</p>
+          </div>
+        </div>
+
+        <!-- Κάρτα Διοργάνωσης -->
+        <div class="rounded-2xl bg-midnight-800/65 backdrop-blur-sm border border-gold-400/35 p-5 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-gold-400/15 border border-gold-400/40 flex items-center justify-center shrink-0 text-gold-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-wider text-gold-300/80 mb-0.5">Διοργάνωση</p>
+            <p class="font-serif text-lg text-cream font-semibold leading-snug">Σύλλογος Γονέων &amp; Κηδεμόνων του 9ου Δημοτικού Σχολείου Αλεξανδρούπολης</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Κουμπιά Χάρτη & Ημερολογίου -->
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=9%CE%BF+%CE%94%CE%B7%CE%BC%CE%BF%CF%84%CE%B9%CE%BA%CF%8C+%CE%A3%CF%87%CE%BF%CE%BB%CE%B5%CE%AF%CE%BF+%CE%91%CE%BB%CE%B5%CE%BE%CE%B1%CE%BD%CE%B4%CF%81%CE%BF%CF%8D%CF%80%CE%BF%CE%BB%CE%B7%CF%82"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gold-metallic text-midnight-950 font-semibold text-sm shadow-lg hover:brightness-110 active:scale-95 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/>
+          </svg>
+          Οδηγίες στον Χάρτη
+        </a>
+
+        <button
+          id="add-calendar-btn"
+          type="button"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-midnight-800/85 border border-gold-400/55 text-gold-100 font-semibold text-sm shadow-lg hover:bg-midnight-700 hover:border-gold-300 active:scale-95 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/>
+          </svg>
+          Προσθήκη στο Ημερολόγιο
+        </button>
+      </div>
+    </section>
+
+    <!-- Εορταστικό Footer -->
+    <footer class="reveal rounded-3xl border border-gold-400/35 bg-midnight-800/45 backdrop-blur-sm px-6 py-8 text-center space-y-3">
+      <div class="flex items-center justify-center gap-3 text-gold-300/75">
+        <span class="h-px w-10 bg-gradient-to-r from-transparent to-gold-400"></span>
+        <svg class="w-4 h-4 text-gold-300" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.4L12 16.6 5.7 21 8 13.6 2 9.2h7.6L12 2z"/>
+        </svg>
+        <span class="h-px w-10 bg-gradient-to-l from-transparent to-gold-400"></span>
+      </div>
+      <p class="font-serif text-xl sm:text-2xl text-gold-gradient font-semibold">
+        Σας περιμένουμε με χαρά!
+      </p>
+      <p class="text-sm text-cream/85">
+        Σύλλογος Γονέων &amp; Κηδεμόνων 9ου Δημοτικού Σχολείου Αλεξανδρούπολης
+      </p>
+      <p class="text-xs text-gold-200/75 pt-1">
+        Καλά Χριστούγεννα &amp; Ευτυχισμένο το Νέο Έτος!
+      </p>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       JAVASCRIPT: ΉΧΟΣ, ΧΙΟΝΙ, ΑΝΤΙΣΤΡΟΦΗ ΜΕΤΡΗΣΗ, ΕΙΣΙΤΗΡΙΟ, ICS
+       ========================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ---------------------------------------------------------
+         1. WEB AUDIO API - ΗΧΟΣ ΧΡΙΣΤΟΥΓΕΝΝΙΑΤΙΚΟΥ ΚΟΥΔΟΥΝΙΟΥ
+         --------------------------------------------------------- */
+      let audioCtx = null;
+      function playSleighBellChime() {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          const now = audioCtx.currentTime;
+          // Απαλή αρμονική συγχορδία κουδουνιού (C6, E6, G6, C7)
+          const notes = [1046.5, 1318.5, 1567.98, 2093.0];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.06 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 1.4);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now + idx * 0.06);
+            osc.stop(now + idx * 0.06 + 1.45);
+          });
+        } catch (err) {
+          // Αθόρυβη διαχείριση αν ο browser μπλοκάρει τον ήχο
+        }
+      }
+
+      /* ---------------------------------------------------------
+         2. ΟΘΟΝΗ ΕΙΣΟΔΟΥ (COVER)
+         --------------------------------------------------------- */
+      const coverScreen = document.getElementById('cover-screen');
+      const openBtn = document.getElementById('open-invitation-btn');
+      const bellBtn = document.getElementById('bell-btn');
+
+      openBtn.addEventListener('click', () => {
+        playSleighBellChime();
+        coverScreen.classList.add('opened');
+        setTimeout(() => {
+          coverScreen.style.display = 'none';
+        }, 900);
+      });
+
+      bellBtn.addEventListener('click', () => {
+        playSleighBellChime();
+      });
+
+      /* ---------------------------------------------------------
+         3. ΧΙΟΝΟΠΤΩΣΗ & ΑΣΤΕΡΙΑ (CANVAS)
+         --------------------------------------------------------- */
+      const snowCanvas = document.getElementById('snow-canvas');
+      const snowCtx = snowCanvas.getContext('2d');
+      let snowActive = true;
+      let snowflakes = [];
+      let stars = [];
+
+      function resizeSnowCanvas() {
+        snowCanvas.width = window.innerWidth;
+        snowCanvas.height = window.innerHeight;
+        initParticles();
+      }
+
+      function initParticles() {
+        const flakeCount = Math.min(90, Math.floor(window.innerWidth / 12));
+        snowflakes = Array.from({ length: flakeCount }, () => ({
+          x: Math.random() * snowCanvas.width,
+          y: Math.random() * snowCanvas.height,
+          r: Math.random() * 2.6 + 0.8,
+          speedY: Math.random() * 0.9 + 0.35,
+          speedX: (Math.random() - 0.5) * 0.45,
+          opacity: Math.random() * 0.65 + 0.25,
+        }));
+
+        const starCount = Math.min(70, Math.floor(window.innerWidth / 16));
+        stars = Array.from({ length: starCount }, () => ({
+          x: Math.random() * snowCanvas.width,
+          y: Math.random() * (snowCanvas.height * 0.75),
+          r: Math.random() * 1.4 + 0.4,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.02 + 0.008,
+        }));
+      }
+
+      function animateSnow() {
+        snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+
+        // Αστέρια που τρεμοπαίζουν
+        for (const s of stars) {
+          s.phase += s.speed;
+          const alpha = 0.25 + 0.55 * Math.abs(Math.sin(s.phase));
+          snowCtx.beginPath();
+          snowCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          snowCtx.fillStyle = `rgba(245, 223, 152, ${alpha})`;
+          snowCtx.fill();
+        }
+
+        // Νιφάδες χιονιού
+        if (snowActive) {
+          for (const f of snowflakes) {
+            f.y += f.speedY;
+            f.x += f.speedX + Math.sin(f.y * 0.01) * 0.25;
+
+            if (f.y > snowCanvas.height + 5) {
+              f.y = -5;
+              f.x = Math.random() * snowCanvas.width;
+            }
+            if (f.x > snowCanvas.width + 5) f.x = -5;
+            if (f.x < -5) f.x = snowCanvas.width + 5;
+
+            snowCtx.beginPath();
+            snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            snowCtx.fillStyle = `rgba(253, 247, 231, ${f.opacity})`;
+            snowCtx.fill();
+          }
+        }
+
+        requestAnimationFrame(animateSnow);
+      }
+
+      resizeSnowCanvas();
+      window.addEventListener('resize', resizeSnowCanvas);
+      animateSnow();
+
+      // Κουμπί παύσης/ενεργοποίησης χιονιού
+      const snowToggleBtn = document.getElementById('snow-toggle-btn');
+      const snowIconOn = document.getElementById('snow-icon-on');
+      const snowIconOff = document.getElementById('snow-icon-off');
+
+      snowToggleBtn.addEventListener('click', () => {
+        snowActive = !snowActive;
+        snowIconOn.classList.toggle('hidden', !snowActive);
+        snowIconOff.classList.toggle('hidden', snowActive);
+      });
+
+      /* ---------------------------------------------------------
+         4. ΧΡΥΣΟ ΚΟΜΦΕΤΙ (CANVAS OVERLAY)
+         --------------------------------------------------------- */
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const confettiCtx = confettiCanvas.getContext('2d');
+      let confettiPieces = [];
+      let confettiRunning = false;
+
+      function resizeConfettiCanvas() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+      resizeConfettiCanvas();
+      window.addEventListener('resize', resizeConfettiCanvas);
+
+      function launchGoldConfetti() {
+        const colors = ['#f5df98', '#d4af37', '#fff0bd', '#e8c766', '#fdf7e7'];
+        for (let i = 0; i < 85; i++) {
+          confettiPieces.push({
+            x: window.innerWidth / 2 + (Math.random() - 0.5) * 140,
+            y: window.innerHeight * 0.45,
+            vx: (Math.random() - 0.5) * 10,
+            vy: Math.random() * -11 - 3,
+            size: Math.random() * 6 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rotation: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 12,
+            alpha: 1,
+          });
+        }
+        if (!confettiRunning) {
+          confettiRunning = true;
+          animateConfetti();
+        }
+      }
+
+      function animateConfetti() {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiPieces = confettiPieces.filter((p) => p.alpha > 0.02 && p.y < confettiCanvas.height + 20);
+
+        for (const p of confettiPieces) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.25; // βαρύτητα
+          p.rotation += p.vRot;
+          p.alpha -= 0.008;
+
+          confettiCtx.save();
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate((p.rotation * Math.PI) / 180);
+          confettiCtx.globalAlpha = Math.max(0, p.alpha);
+          confettiCtx.fillStyle = p.color;
+          confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          confettiCtx.restore();
+        }
+
+        if (confettiPieces.length > 0) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          confettiRunning = false;
+          confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+      }
+
+      /* ---------------------------------------------------------
+         5. ΑΝΤΙΣΤΡΟΦΗ ΜΕΤΡΗΣΗ (19 ΔΕΚΕΜΒΡΙΟΥ 2026, 17:30 EET)
+         --------------------------------------------------------- */
+      const targetDate = new Date('2026-12-19T17:30:00+02:00').getTime();
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMinutes = document.getElementById('cd-minutes');
+      const elSeconds = document.getElementById('cd-seconds');
+      const cdGrid = document.getElementById('countdown-grid');
+      const cdMsg = document.getElementById('countdown-message');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          cdGrid.classList.add('hidden');
+          cdMsg.classList.remove('hidden');
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        elDays.textContent = String(days).padStart(2, '0');
+        elHours.textContent = String(hours).padStart(2, '0');
+        elMinutes.textContent = String(minutes).padStart(2, '0');
+        elSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* ---------------------------------------------------------
+         6. ΔΙΑΔΡΑΣΤΙΚΗ ΔΙΑΤΡΗΣΗ ΧΡΥΣΟΥ ΕΙΣΙΤΗΡΙΟΥ
+         --------------------------------------------------------- */
+      const punchBtn = document.getElementById('punch-ticket-btn');
+      const punchHoles = document.querySelectorAll('.punch-hole');
+      const punchedMsg = document.getElementById('ticket-punched-msg');
+      let isPunched = false;
+
+      punchBtn.addEventListener('click', () => {
+        if (isPunched) return;
+        isPunched = true;
+        playSleighBellChime();
+        launchGoldConfetti();
+
+        punchHoles.forEach((hole, idx) => {
+          setTimeout(() => {
+            hole.classList.add('punched');
+          }, idx * 140);
+        });
+
+        punchBtn.textContent = 'Εισιτήριο Επικυρώθηκε ✓';
+        punchBtn.classList.add('opacity-80', 'cursor-default');
+        punchedMsg.classList.remove('hidden');
+      });
+
+      /* ---------------------------------------------------------
+         7. ΠΡΟΣΘΗΚΗ ΣΤΟ ΗΜΕΡΟΛΟΓΙΟ (.ICS)
+         --------------------------------------------------------- */
+      const addCalendarBtn = document.getElementById('add-calendar-btn');
+      addCalendarBtn.addEventListener('click', () => {
+        // 19 Δεκεμβρίου 2026, 17:30 - 20:30 EET (UTC+2) => 15:30Z - 18:30Z
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//9o Dimotiko Alexandroupolis//Christmas 2026//EL',
+          'CALSCALE:GREGORIAN',
+          'BEGIN:VEVENT',
+          'SUMMARY:Χριστουγεννιάτικη Γιορτή - 9ο Δημοτικό Σχολείο Αλεξανδρούπολης',
+          'DTSTART:20261219T153000Z',
+          'DTEND:20261219T183000Z',
+          'LOCATION:9ο Δημοτικό Σχολείο Αλεξανδρούπολης',
+          'DESCRIPTION:Ο Σύλλογος Γονέων & Κηδεμόνων του 9ου Δημοτικού Σχολείου Αλεξανδρούπολης σας προσκαλεί στη Χριστουγεννιάτικη Γιορτή μας!',
+          'END:VEVENT',
+          'END:VCALENDAR',
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'xristougenniatiki-giorti-9o-dimotiko.ics';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      });
+
+      /* ---------------------------------------------------------
+         8. SCROLL REVEAL ANIMATIONS
+         --------------------------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
